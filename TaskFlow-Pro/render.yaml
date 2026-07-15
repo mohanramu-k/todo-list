@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: taskflow-pro
+    env: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: streamlit run app.py
+    autoDeployOnPush: true
+
+envVars:
+  - key: SECRET_KEY
+    scope: run
+    value: taskflow-secret-key-change-in-production
